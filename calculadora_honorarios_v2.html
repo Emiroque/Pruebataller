@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honorarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#f1efe6;
+    --surface:#fffdf8;
+    --surface-raised:#ffffff;
+    --text:#211f19;
+    --muted:#726d5e;
+    --border:#ddd6c4;
+    --accent:#2d6a5e;
+    --accent-strong:#1f4d44;
+    --accent-soft:#e2ede9;
+    --stamp:#a13d2e;
+    --shadow: 0 1px 2px rgba(33,31,25,0.06), 0 6px 20px -8px rgba(33,31,25,0.12);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#15181a;
+      --surface:#1c2023;
+      --surface-raised:#22272a;
+      --text:#e9e6dc;
+      --muted:#9a9686;
+      --border:#33383a;
+      --accent:#6bbaa8;
+      --accent-strong:#8fd0c1;
+      --accent-soft:rgba(107,186,168,0.12);
+      --stamp:#d9705d;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 6px 24px -8px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#15181a;
+    --surface:#1c2023;
+    --surface-raised:#22272a;
+    --text:#e9e6dc;
+    --muted:#9a9686;
+    --border:#33383a;
+    --accent:#6bbaa8;
+    --accent-strong:#8fd0c1;
+    --accent-soft:rgba(107,186,168,0.12);
+    --stamp:#d9705d;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 6px 24px -8px rgba(0,0,0,0.5);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Source Sans 3', system-ui, sans-serif;
+    padding:56px 20px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    max-width:960px;
+    margin:0 auto;
+  }
+
+  header{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:8px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:22px;
+  }
+  .brand{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:600;
+    font-size:clamp(28px, 4vw, 38px);
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+  }
+  .brand em{
+    font-style:italic;
+    color:var(--accent-strong);
+  }
+  .tagline{
+    color:var(--muted);
+    font-size:14px;
+    max-width:30ch;
+  }
+
+  .layout{
+    display:grid;
+    grid-template-columns:1.05fr 1fr;
+    gap:28px;
+    margin-top:36px;
+    align-items:start;
+  }
+  @media (max-width:760px){
+    .layout{grid-template-columns:1fr;}
+  }
+
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:26px 26px 28px;
+    box-shadow:var(--shadow);
+  }
+  .panel h2{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:600;
+    font-size:16px;
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .panel h2 .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    border:1px solid var(--border);
+    border-radius:5px;
+    width:20px; height:20px;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+
+  label{
+    display:block;
+    font-size:12.5px;
+    color:var(--muted);
+    margin:16px 0 6px;
+    letter-spacing:.02em;
+  }
+  label:first-of-type{margin-top:0;}
+
+  select, input[type=number]{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    font-size:15px;
+    background:var(--surface-raised);
+    color:var(--text);
+    font-family:inherit;
+    transition:border-color .15s;
+  }
+  select:focus, input:focus, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:1px;
+    border-color:var(--accent);
+  }
+
+  .result{
+    margin-top:24px;
+    background:var(--accent-soft);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px 20px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .result .eyebrow{
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent-strong);
+    font-weight:600;
+  }
+  .result .amount{
+    font-family:'IBM Plex Mono', monospace;
+    font-variant-numeric:tabular-nums;
+    font-weight:600;
+    font-size:clamp(30px, 5vw, 42px);
+    color:var(--accent-strong);
+    margin-top:6px;
+    letter-spacing:-0.01em;
+  }
+  .result .detail{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:10px;
+    line-height:1.6;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  th{
+    text-align:left;
+    font-weight:500;
+    color:var(--muted);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:0 6px 8px;
+    border-bottom:1px solid var(--border);
+  }
+  td{
+    padding:6px;
+    border-bottom:1px solid var(--border);
+  }
+  td:last-child, th:last-child{width:110px;}
+  tbody tr:last-child td{border-bottom:none;}
+  table input{
+    width:100%;
+    padding:6px 8px;
+    border:1px solid transparent;
+    border-radius:6px;
+    background:transparent;
+    color:var(--text);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+  table input[data-field="nombre"]{font-family:inherit; font-size:13.5px;}
+  table input:hover{border-color:var(--border);}
+  table input:focus{background:var(--surface-raised); border-color:var(--accent);}
+
+  .section-gap{margin-top:26px;}
+
+  .actions{
+    display:flex;
+    gap:10px;
+    margin-top:22px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  button{
+    cursor:pointer;
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:var(--surface-raised);
+    color:var(--text);
+  }
+  button.primary{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  button.primary:hover{background:var(--accent-strong); border-color:var(--accent-strong);}
+  button.ghost:hover{border-color:var(--muted);}
+
+  .saved-msg{
+    font-size:12.5px;
+    color:var(--accent-strong);
+    opacity:0;
+    transition:opacity .25s;
+  }
+  .saved-msg.show{opacity:1;}
+
+  .foot-note{
+    margin-top:14px;
+    font-size:11.5px;
+    color:var(--muted);
+    line-height:1.6;
+  }
+
+  ::selection{background:var(--accent-soft);}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="brand">Honorarios<em>.</em></div>
+      <div class="tagline">Calculá el precio sugerido de tu servicio contable en segundos.</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="panel">
+      <h2><span class="num">1</span>Datos del trabajo</h2>
+
+      <label for="servicio">Tipo de servicio</label>
+      <select id="servicio"></select>
+
+      <label for="horas">Horas estimadas</label>
+      <input type="number" id="horas" min="0" step="0.5" value="1">
+
+      <label for="antiguedad">Antigüedad del cliente</label>
+      <select id="antiguedad">
+        <option value="nuevo">Nuevo (0 años)</option>
+        <option value="1-2">1 a 2 años</option>
+        <option value="3-5">3 a 5 años</option>
+        <option value="5+">Más de 5 años</option>
+      </select>
+
+      <div class="result">
+        <div class="eyebrow">Precio sugerido</div>
+        <div class="amount" id="resultado">$0</div>
+        <div class="detail" id="detalle"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">2</span>Valores base</h2>
+      <table>
+        <thead><tr><th>Servicio</th><th>$ / hora</th></tr></thead>
+        <tbody id="tbodyServicios"></tbody>
+      </table>
+
+      <div class="section-gap">
+        <h2 style="margin-bottom:12px;"><span class="num">3</span>Ajuste por antigüedad</h2>
+        <table>
+          <thead><tr><th>Antigüedad</th><th>Ajuste %</th></tr></thead>
+          <tbody id="tbodyAntiguedad"></tbody>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="btnGuardar">Guardar valores</button>
+        <button class="ghost" id="btnAgregar">+ Agregar servicio</button>
+        <button class="ghost" id="btnReset">Restablecer</button>
+        <span class="saved-msg" id="savedMsg">Guardado ✓</span>
+      </div>
+      <div class="foot-note">Los valores se guardan solo en este navegador. Nada se envía a ningún servidor.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'honorarios_config_v2';
+
+const DEFAULTS = {
+  servicios: [
+    { nombre: 'Liquidación de sueldos', valorHora: 8000 },
+    { nombre: 'Declaración jurada mensual (IVA)', valorHora: 12000 },
+    { nombre: 'Balance / cierre de ejercicio', valorHora: 15000 },
+    { nombre: 'Asesoramiento general', valorHora: 10000 },
+    { nombre: 'Trámite ante AFIP/ARBA', valorHora: 9000 },
+    { nombre: 'Contabilidad', valorHora: 45000 },
+  ],
+  antiguedad: {
+    'nuevo': 10,
+    '1-2': 0,
+    '3-5': -5,
+    '5+': -10,
+  }
+};
+
+function loadConfig(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return JSON.parse(JSON.stringify(DEFAULTS));
+  try{
+    const parsed = JSON.parse(raw);
+    if(!parsed.servicios || !parsed.antiguedad) throw new Error('bad');
+    return parsed;
+  }catch(e){
+    return JSON.parse(JSON.stringify(DEFAULTS));
+  }
+}
+
+let config = loadConfig();
+
+const selServicio = document.getElementById('servicio');
+const inpHoras = document.getElementById('horas');
+const selAntiguedad = document.getElementById('antiguedad');
+const tbodyServicios = document.getElementById('tbodyServicios');
+const tbodyAntiguedad = document.getElementById('tbodyAntiguedad');
+const resultado = document.getElementById('resultado');
+const detalle = document.getElementById('detalle');
+const savedMsg = document.getElementById('savedMsg');
+
+function fmt(n){
+  return n.toLocaleString('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:0});
+}
+
+function renderServicioOptions(selectedIdx){
+  selServicio.innerHTML = config.servicios.map((s,i)=>
+    `<option value="${i}">${s.nombre}</option>`).join('');
+  if(selectedIdx !== undefined) selServicio.value = selectedIdx;
+}
+
+function renderTablaServicios(){
+  tbodyServicios.innerHTML = config.servicios.map((s,i)=>`
+    <tr>
+      <td><input data-idx="${i}" data-field="nombre" value="${s.nombre}"></td>
+      <td><input data-idx="${i}" data-field="valorHora" type="number" min="0" value="${s.valorHora}"></td>
+    </tr>
+  `).join('');
+}
+
+function renderTablaAntiguedad(){
+  const labels = {
+    'nuevo':'Nuevo (0 años)', '1-2':'1 a 2 años', '3-5':'3 a 5 años', '5+':'Más de 5 años'
+  };
+  tbodyAntiguedad.innerHTML = Object.keys(config.antiguedad).map(key=>`
+    <tr>
+      <td>${labels[key]}</td>
+      <td><input data-key="${key}" type="number" value="${config.antiguedad[key]}"></td>
+    </tr>
+  `).join('');
+}
+
+function calcular(){
+  const idx = selServicio.value;
+  const servicio = config.servicios[idx];
+  if(!servicio){ resultado.textContent = '$0'; detalle.textContent=''; return; }
+  const horas = parseFloat(inpHoras.value) || 0;
+  const ajustePct = config.antiguedad[selAntiguedad.value] ?? 0;
+  const base = servicio.valorHora * horas;
+  const total = base * (1 + ajustePct/100);
+  resultado.textContent = fmt(total);
+  detalle.textContent = `${horas} hs × ${fmt(servicio.valorHora)}/hs = ${fmt(base)}  ·  ajuste antigüedad ${ajustePct >= 0 ? '+' : ''}${ajustePct}%`;
+}
+
+function bindTablaEvents(){
+  tbodyServicios.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      const i = e.target.dataset.idx;
+      const field = e.target.dataset.field;
+      config.servicios[i][field] = field === 'valorHora' ? (parseFloat(e.target.value)||0) : e.target.value;
+      const current = selServicio.value;
+      renderServicioOptions(current);
+      calcular();
+    });
+  });
+  tbodyAntiguedad.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      config.antiguedad[e.target.dataset.key] = parseFloat(e.target.value)||0;
+      calcular();
+    });
+  });
+}
+
+function renderAll(keepSelection){
+  const current = keepSelection ? selServicio.value : undefined;
+  renderServicioOptions(current);
+  renderTablaServicios();
+  renderTablaAntiguedad();
+  bindTablaEvents();
+  calcular();
+}
+
+document.getElementById('btnGuardar').addEventListener('click', ()=>{
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+  savedMsg.classList.add('show');
+  setTimeout(()=>savedMsg.classList.remove('show'), 1600);
+});
+
+document.getElementById('btnAgregar').addEventListener('click', ()=>{
+  config.servicios.push({ nombre: 'Nuevo servicio', valorHora: 0 });
+  renderAll(false);
+  selServicio.value = config.servicios.length - 1;
+  calcular();
+});
+
+document.getElementById('btnReset').addEventListener('click', ()=>{
+  if(confirm('¿Restablecer todos los valores a los valores por defecto?')){
+    config = JSON.parse(JSON.stringify(DEFAULTS));
+    localStorage.removeItem(STORAGE_KEY);
+    renderAll(false);
+  }
+});
+
+selServicio.addEventListener('change', calcular);
+inpHoras.addEventListener('input', calcular);
+selAntiguedad.addEventListener('change', calcular);
+
+renderAll(false);
+</script>
+</body>
+</html>
